@@ -2,7 +2,7 @@ use crate::models::{AuthResponse, RegisterRequest};
 use crate::security::{JwtTokenManager, PasswordHasherService};
 use crate::AppState;
 use axum::{extract::State, http::StatusCode, Json};
-use core_entities::{Account, AccountRepository, UserProfile, UserProfileRepository, UserRole};
+use core_entities::{Account, UserProfile, UserRole};
 use std::sync::Arc;
 
 /// Handler function for user registration: `POST /auth/register`
@@ -23,7 +23,7 @@ pub async fn register_handler(
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
 
     // 3. Determine user role (defaults to User, supports Admin/SuperAdmin for future Admin panel)
-    let role = match payload.role.as_dereference() {
+    let role = match payload.role.as_deref() {
         Some("SuperAdmin") => UserRole::SuperAdmin,
         Some("Admin") => UserRole::Admin,
         _ => UserRole::User,

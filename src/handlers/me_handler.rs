@@ -6,7 +6,7 @@ use axum::{
     http::{HeaderMap, StatusCode},
     Json,
 };
-use core_entities::{AccountRepository, UserProfileRepository};
+
 use std::sync::Arc;
 use uuid::Uuid;
 

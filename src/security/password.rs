@@ -11,7 +11,7 @@ pub enum PasswordError {
 }
 
 impl std::fmt::Display for PasswordError {
-    fn fmt(&self, f: &std::fmt::Formatter<'_>) -> std::fmt::Result {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             PasswordError::HashingFailed(msg) => write!(f, "Password hashing failed: {}", msg),
             PasswordError::VerificationFailed => write!(f, "Invalid password credentials"),

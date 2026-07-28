@@ -12,6 +12,7 @@ serde_json.workspace = true
 uuid.workspace = true
 chrono.workspace = true
 sqlx.workspace = true
+redis.workspace = true
 argon2.workspace = true
 jsonwebtoken.workspace = true
 tracing.workspace = true
